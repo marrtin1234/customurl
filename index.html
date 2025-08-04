@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Rychlý Odkaz</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      font-size: 1.2em;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 1em;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Otevři stránku</h1>
+
+  <div>
+    <button onclick="addPrefix('http://')">http://</button>
+    <button onclick="addPrefix('https://')">https://</button>
+    <button onclick="addPrefix('www.')">www.</button>
+  </div>
+
+  <input type="text" id="urlInput" placeholder="Zadej adresu">
+  <br><br>
+  <button onclick="openURL()">Otevřít</button>
+
+  <script>
+    function addPrefix(prefix) {
+      const input = document.getElementById("urlInput");
+      const current = input.value;
+
+      // Přidá prefix jen pokud tam ještě není
+      if (!current.startsWith(prefix)) {
+        input.value = prefix + current.replace(/^(https?:\/\/)?(www\.)?/, '');
+      }
+    }
+
+    function openURL() {
+      let url = document.getElementById("urlInput").value.trim();
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "http://" + url; // fallback na http
+      }
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
